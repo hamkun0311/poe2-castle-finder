@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>맛있는 성 찾기 | POE 2</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <svg class="logo" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true">
+      <path d="M18 3h2v9h-2zM20 3l10 3-10 3zM4 13h4v4h4v-4h4v6h2v-5h4v5h2v-6h4v4h4v-4h4v8l-3 3v10h3v3H24v-7a4 4 0 0 0-8 0v7H4v-3h3V24l-3-3z"/>
+    </svg>
+    <h1>맛있는 성 찾기</h1>
+    <span class="badge">POE 2</span>
+    <span class="league">Conquerors of Wraeclast</span>
+    <div class="status" role="status"><i></i><span id="time">GGG API 연결 중</span></div>
+    <button id="refresh" aria-label="새로고침">
+      <svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6m-5 5a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>
+      <span>새로고침</span>
+    </button>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>내 진영 선택</h2>
+        <div id="factions"></div>
+      </section>
+      <section class="targets">
+        <h2>공략 대상 <span id="count"></span></h2>
+        <div id="mode" role="group" aria-label="공략 대상 선정 기준">
+          <button aria-pressed="true" data-mode="adjacent">인접 성 우선</button>
+          <button aria-pressed="false" data-mode="all">전체 최약 성</button>
+        </div>
+        <div id="pairs"></div>
+      </section>
+      <footer>직접 연결된 성 중 최저 전력 · 블록 직선거리</footer>
+    </aside>
+    <div id="atlas">
+      <canvas aria-label="전체 성 지도"></canvas>
+      <div class="map-title">
+        <svg viewBox="0 0 24 24"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>
+        <strong>전체 성 지도</strong><span id="total"></span>
+      </div>
+      <div class="tools">
+        <button id="plus" aria-label="확대">+</button>
+        <button id="minus" aria-label="축소">−</button>
+        <button id="reset" aria-label="전체 지도 보기">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+        </button>
+      </div>
+      <div id="detail" hidden></div>
+      <div class="legend">
+        <span><i class="power-ring"></i>남은 전력</span>
+        <span><i class="aim"></i>공략 대상</span>
+        <span id="reference" hidden><i class="reference"></i>참고용</span>
+        <span><i class="friend"></i>가까운 아군 성</span>
+        <span><i class="route"></i>직선거리</span>
+        <span><i class="ruin">☠︎</i>파괴된 성</span>
+      </div>
+      <div class="compass" aria-hidden="true">N</div>
+    </div>
+  </main>
+</body>
+</html>

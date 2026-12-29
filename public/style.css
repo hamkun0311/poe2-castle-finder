@@ -1,0 +1,196 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #f2f3f5;
+  background: #121518;
+  --gold: #eac17f;
+  --edge: #313538;
+  --muted: #a3a8ae;
+}
+body, h1, h2 { margin: 0 }
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: #1d2023;
+  transition: background .15s, border-color .15s;
+}
+button:hover { background: #292d31; border-color: #55595b }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linejoin: round; stroke-linecap: round }
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 28px;
+  background: #15181b;
+  border-bottom: 1px solid var(--edge);
+}
+.logo { color: var(--gold); width: 38px; height: 38px; stroke: none; fill: currentColor }
+h1 { font-size: 23px; letter-spacing: -1.25px }
+.badge {
+  font: bold 12px Arial;
+  color: var(--gold);
+  background: #eac17f12;
+  border: 1px solid #eac17f55;
+  border-radius: 5px;
+  padding: 4px 7px;
+}
+.league { color: var(--muted); border-left: 1px solid #41454a; padding-left: 18px; margin-left: 6px; font: 14px Arial }
+.status { margin-left: auto; color: #b2b9bf; font-size: 13px; display: flex; align-items: center; gap: 9px }
+.status i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #77dfa9; box-shadow: 0 0 9px #77dfa959 }
+.status.error i { background: #ff7269 }
+#refresh { display: flex; align-items: center; gap: 8px; padding: 9px 13px; font-size: 13px; margin-left: 7px }
+#refresh svg { width: 16px; height: 16px }
+#refresh:disabled { opacity: .55 }
+main { display: flex; height: calc(100dvh - 76px) }
+aside {
+  width: clamp(322px, 25vw, 378px);
+  flex: none;
+  padding: 30px 24px 20px;
+  border-right: 1px solid var(--edge);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+h2 { display: flex; align-items: center; gap: 10px; font-size: 17px; letter-spacing: -.65px; margin-bottom: 17px }
+#count, #total { font: 600 13px Arial; color: #b4b9bd }
+#count { background: #2a2e32; padding: 3px 7px; border-radius: 6px }
+#factions, #pairs { display: grid; gap: 10px }
+#factions button { display: flex; align-items: center; padding: 0 16px; height: 59px; gap: 13px }
+.crest { color: var(--color); fill: currentColor; width: 28px; height: 28px; stroke: none }
+#factions strong { letter-spacing: -.5px; font-size: 16px }
+#factions span { margin-left: auto; color: #bbc0c5; font-size: 14px }
+#factions i { width: 16px; height: 16px; border: 1.5px solid #555a60; border-radius: 50% }
+#factions [aria-pressed=true] {
+  border-color: var(--color);
+  background: color-mix(in srgb, var(--color) 10%, #181a1e);
+}
+#factions [aria-pressed=true] i {
+  border-color: var(--color);
+  background: var(--color);
+  box-shadow: inset 0 0 0 3px #252126;
+}
+.targets { margin-top: 28px; padding-top: 26px; border-top: 1px solid var(--edge) }
+#mode { display: flex; padding: 3px; margin-bottom: 14px; border-radius: 9px; background: #0c0f12 }
+#mode button { flex: 1; border: none; background: transparent; font-size: 13px; padding: 8px 0; color: var(--muted); border-radius: 6px }
+#mode button[aria-pressed=true] { background: #303337; color: var(--gold); font-weight: bold }
+#mode button:hover { color: white }
+.note { color: #b6c2ce; background: #343a40; border-radius: 5px; font-size: 12px; padding: 3px 6px; margin-left: 8px }
+#pairs { gap: 14px }
+.pair { padding: 17px 18px; text-align: left; border-radius: 12px }
+.row, .row b { display: flex; align-items: center }
+.row b { color: var(--color); font-size: 16px; gap: 8px }
+.row b i { border-radius: 50%; width: 9px; height: 9px; background: var(--color) }
+.row em { font: bold 16px Arial; color: white }
+.row svg { margin-left: auto; color: var(--muted) }
+.strength, .nearby { color: var(--muted); font-size: 14px; letter-spacing: -.4px; margin-top: 16px }
+.strength strong { margin-left: auto; font: bold 18px Arial; color: var(--color) }
+.bar { display: block; height: 5px; background: #373b40; border-radius: 4px; margin: 9px 0 0 }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--color) }
+.nearby { gap: 8px; border-top: 1px solid #34383c; padding-top: 13px }
+.nearby b { margin-left: auto; color: var(--ally); font: bold 15px Arial }
+.distance { color: #dadee1; font-size: 13px; padding-left: 8px; border-left: 1px solid #44484c }
+footer { color: #969ca2; font-size: 12px; margin-top: auto; padding-top: 18px; text-align: center; letter-spacing: -.25px }
+#atlas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: linear-gradient(#0d181e3c, #0d181e42), url(terrain.webp) center/cover;
+}
+canvas { width: 100%; height: 100%; position: absolute; touch-action: none; cursor: grab }
+canvas:active { cursor: grabbing }
+.map-title, .legend, .tools, #detail {
+  position: absolute;
+  border: 1px solid #ffffff26;
+  background: #12171af2;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px #0003;
+}
+.map-title, .legend { display: flex; align-items: center; gap: 10px; left: 24px; padding: 13px 16px; pointer-events: none }
+.map-title { top: 24px; letter-spacing: -.5px; font-size: 15px }
+.map-title svg { color: var(--gold) }
+.tools { top: 24px; right: 24px; overflow: hidden }
+.tools button { width: 41px; height: 41px; display: grid; place-items: center; border: none; border-radius: 0; font: 24px Arial; background: transparent }
+.tools button + button { border-top: 1px solid var(--edge) }
+.tools button:hover { background: #303638 }
+.legend { bottom: 24px; gap: 20px; color: #e2e4e5; font-size: 13px; letter-spacing: -.4px }
+.legend span { display: flex; align-items: center; gap: 8px }
+.legend span[hidden] { display: none }
+.legend .reference { border: 2px dashed #b6c2ce }
+.legend i { width: 14px; height: 14px; border: 2px solid white; border-radius: 50% }
+.legend .power-ring { border: 3px solid #60b6fc; border-left-color: #41484c }
+.legend .aim { border-color: #ffda82; box-shadow: 0 0 6px #ffda8266 }
+.legend .route { height: 0; width: 21px; border: none; border-top: 2px dashed #ffda82; border-radius: 0 }
+.legend .ruin { display: grid; place-content: center; font: 16px "Segoe UI Symbol", sans-serif; border: none; color: #fff5ed }
+.compass { position: absolute; bottom: 67px; right: 45px; color: #cebf99; font: bold 15px Georgia; pointer-events: none }
+.compass::after {
+  content: ""; position: absolute; top: 21px; left: -12px; width: 35px; height: 35px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 59% 40%, 100% 50%, 59% 60%, 50% 100%, 41% 60%, 0 50%, 41% 40%);
+}
+#detail { left: 24px; top: 86px; padding: 15px; font-size: 13px; max-width: 245px }
+#detail span { display: block; margin-top: 7px; color: #cdd1d4; overflow-wrap: anywhere }
+#detail strong { color: var(--color); font-size: 16px }
+#detail button { float: right; border: none; background: none; font-size: 20px; line-height: 1 }
+@media (max-height: 820px) {
+  #mode { margin-bottom: 10px }
+  #mode button { padding: 6px 0 }
+  aside { padding: 20px }
+  #factions button { height: 50px }
+  .targets { margin-top: 18px; padding-top: 18px }
+  .pair { padding: 13px 15px }
+  .strength, .nearby { margin-top: 12px }
+  h2 { margin-bottom: 12px }
+}
+@media (max-width: 980px) {
+  .league, .compass { display: none }
+  .legend { gap: 12px }
+}
+@media (max-width: 760px) {
+  header { padding: 0 14px; gap: 7px; height: 62px }
+  h1 { font-size: 18px }
+  .logo { width: 28px; height: 28px }
+  .badge { font-size: 10px }
+  .status { font-size: 11px }
+  #refresh { padding: 8px; margin: 0 }
+  #refresh span { display: none }
+  main { display: block; height: auto }
+  aside { width: 100%; padding: 15px; overflow: visible }
+  h2 { font-size: 15px; margin-bottom: 10px }
+  #factions, #pairs { grid-template-columns: repeat(3, 1fr); gap: 7px }
+  #factions button { padding: 9px 2px; gap: 5px; justify-content: center; height: auto; flex-wrap: wrap }
+  #factions span, #factions i, footer { display: none }
+  #factions strong { font-size: 14px }
+  .crest { width: 21px; height: 21px }
+  .targets { border: 0; margin-top: 15px; padding: 0 }
+  #pairs { grid-template-columns: repeat(2, 1fr) }
+  .pair { padding: 10px }
+  .note { margin-left: 4px; padding: 2px 4px; font-size: 11px }
+  .row:has(.note) svg { display: none }
+  .row b, .row em, .strength strong { font-size: 14px }
+  .strength, .nearby, .distance { font-size: 12px }
+  .nearby { flex-wrap: wrap; gap: 5px; padding-top: 8px }
+  .nearby b { font-size: 13px }
+  .distance { border: none; padding: 0; margin-left: auto }
+  #atlas { height: max(450px, calc(100dvh - 345px)) }
+  .map-title, .legend { left: 12px; padding: 10px; font-size: 12px }
+  .map-title, .tools { top: 12px }
+  .tools { right: 12px }
+  .legend { bottom: 12px; flex-wrap: wrap; right: 12px; justify-content: center; gap: 10px }
+  .legend span { gap: 4px }
+  .legend i { width: 11px; height: 11px }
+  #detail { left: 12px; top: 62px }
+}
+@media (max-width: 420px) {
+  .badge { display: none }
+  .status { text-align: right; font-size: 10px }
+  .status:not(.error) { white-space: nowrap }
+  .status i { display: none }
+  .nearby span:first-child { width: 100% }
+  .nearby b { margin-left: 0 }
+}
