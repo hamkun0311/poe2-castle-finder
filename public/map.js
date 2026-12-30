@@ -139,8 +139,8 @@ export function createMap(factions, number, showDetail) {
         castle, target, ally, reference: pair?.reference,
         radius: castle.flags?.Destroyed ? Math.max(8, size * 1.2) : target || ally ? Math.min(17, size * 1.45) : size,
         ring: 4,
-        x: width / 2 + (centerX - castle.block_x) * unit,
-        y: height / 2 + (castle.block_y - centerY) * unit
+        x: width / 2 + (castle.block_x - centerX) * unit,
+        y: height / 2 + (centerY - castle.block_y) * unit
       }
     })
     const highlighted = points.filter(p => p.target || p.ally)
@@ -201,8 +201,8 @@ export function createMap(factions, number, showDetail) {
   }
   function zoomAt(factor, x = width / 2, y = height / 2) {
     const next = Math.min(6, Math.max(1, zoom * factor))
-    centerX -= (x - width / 2) * (1 / zoom - 1 / next) / scale
-    centerY += (y - height / 2) * (1 / zoom - 1 / next) / scale
+    centerX += (x - width / 2) * (1 / zoom - 1 / next) / scale
+    centerY -= (y - height / 2) * (1 / zoom - 1 / next) / scale
     zoom = next
     draw()
   }
@@ -231,8 +231,8 @@ export function createMap(factions, number, showDetail) {
     const dx = event.clientX - drag.x
     const dy = event.clientY - drag.y
     if (!drag.moved && Math.hypot(dx, dy) < 4) return
-    centerX += dx / (scale * zoom)
-    centerY -= dy / (scale * zoom)
+    centerX -= dx / (scale * zoom)
+    centerY += dy / (scale * zoom)
     drag = { x: event.clientX, y: event.clientY, moved: true }
     draw()
   }
